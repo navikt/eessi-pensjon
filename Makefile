@@ -62,11 +62,11 @@ install-template-engine:
 generate-files: install-template-engine ## Oppdaterer filer fra templates i alle prosjekter
 	@meta exec "$(root_dir)script/generate_files.sh $(filter-out $@,$(MAKECMDGOALS))" --exclude $(CURRENT_DIR)
 
-setup-githooks: ## Configure git hooks for all repos with a .githooks folder
-	@for repo in */; do \
-		if [ -d "$$repo/.git" ] && [ -d "$$repo/.githooks" ]; then \
+setup-githooks: ## Configure git hooks for the meta-repo and child repos with a .githooks folder
+	@for repo in . */; do \
+		if [ -e "$$repo/.git" ] && [ -d "$$repo/.githooks" ]; then \
 			echo "Configuring hooks in $$repo"; \
-			(cd "$$repo" && git config core.hooksPath .githooks && chmod +x .githooks/prepare-commit-msg); \
+			(cd "$$repo" && git config --local core.hooksPath .githooks && chmod +x .githooks/prepare-commit-msg) || exit 1; \
 		fi; \
 	done
 

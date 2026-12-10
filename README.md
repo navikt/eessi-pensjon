@@ -67,6 +67,18 @@ Du kan fortsatt bruke Git som normalt i hvert underrepo.
 Se [dokumentasjonen for npm-utgaven av meta](https://github.com/mateodelnorte/meta/blob/v2.2.25/README.md)
 for flere kommandoer.
 
+### Aktiver Git-hooks
+
+Kjør dette fra rotmappen etter kloning:
+
+```sh
+make setup-githooks
+```
+
+Kommandoen aktiverer hooks i meta-repoet og underrepoer som har en `.githooks`-mappe.
+Commit-meldingshooken i meta-repoet legger til `(epd)` på første linje hvis taggen mangler.
+Kjør kommandoen på nytt etter at du har hentet nye underrepoer.
+
 ### Installer Java 25
 
 På macOS kan du installere JDK 25 ([Eclipse Temurin](https://adoptium.net/))
