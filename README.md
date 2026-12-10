@@ -67,10 +67,39 @@ Du kan fortsatt bruke Git som normalt i hvert underrepo.
 Se [dokumentasjonen for npm-utgaven av meta](https://github.com/mateodelnorte/meta/blob/v2.2.25/README.md)
 for flere kommandoer.
 
+### Installer Java 25
+
+På macOS kan du installere JDK 25 ([Eclipse Temurin](https://adoptium.net/))
+med Homebrew:
+
+```sh
+brew install --cask temurin@25
+```
+
+Legg dette i `~/.zshrc` for å bruke Java 25 i nye Zsh-terminaler:
+
+```sh
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+Åpne en ny terminal og sjekk at begge kommandoene viser versjon 25:
+
+```sh
+java --version
+javac --version
+```
+
+På Windows og Linux kan du følge [installasjonsveiledningen for Temurin](https://adoptium.net/installation/)
+og velge JDK 25.
+
 ### Åpne i IntelliJ
 
 Åpne `build.gradle` med `Open` (som prosjekt) i IntelliJ for å samle komponentene
 i ett IntelliJ-oppsett. Se README-en i hvert underrepo for krav til bygging og lokal kjøring.
+
+Velg JDK 25 som Project SDK og Gradle JVM for prosjekter som bruker Java 25.
+Se byggoppsettet i hvert underrepo for prosjektets Java-krav.
 
 ## Dokumentasjon
 
