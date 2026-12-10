@@ -4,25 +4,73 @@ Et meta-repo, med en samling med applikasjoner, bibliotek og verktøy - som utgj
 
 ## Komme i gang
 
-[meta](https://github.com/mateodelnorte/meta) brukes til å sette opp
-repositories for alle repoene.
+[meta fra npm](https://www.npmjs.com/package/meta) kloner repoene som er oppført i [`.meta`](.meta).
+Hvert underrepo har sin egen Git-historikk.
 
-Enn så lenge må du sørge for å ha `npm` installert (`brew install node`).
+### Installer verktøy
 
-```
-npm install meta -g --no-save
+Du trenger Git, Node.js med npm og `meta`. På macOS kan du installere Git og Node.js
+med [Homebrew](https://brew.sh/):
+
+```sh
+brew install git node
+git --version
+node --version
+npm --version
 ```
 
-Merk! meta foran vanlig clone-kommando:
+På andre operativsystemer installerer du [Git](https://git-scm.com/downloads) og
+[Node.js](https://nodejs.org/) med npm før du fortsetter.
+
+Repoene i `.meta` bruker SSH-adresser. Før du installerer `meta` og kloner, må du ha
+[satt opp en SSH-nøkkel i GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh)
+
+Installer deretter `meta` globalt. Git-pluginen følger med:
+
+```sh
+npm install --global meta
 ```
+
+Hvis terminalen ikke finner `meta`, sjekk at `bin`-mappen under `npm prefix -g`
+ligger i `PATH`.
+
+### Anbefalt Zsh-oppsett (valgfritt)
+
+Bruker du Zsh, anbefaler vi [Oh My Zsh](https://ohmyz.sh/) for temaer og plugins
+til terminalen. Følg [installasjonsveiledningen](https://github.com/ohmyzsh/ohmyzsh#basic-installation).
+Oh My Zsh er ikke nødvendig for å bruke `meta`.
+
+### Klon repoene
+
+Bruk `meta git clone`, ikke bare `git clone`, for å hente både meta-repoet og underrepoene:
+
+```sh
 meta git clone git@github.com:navikt/eessi-pensjon.git
+cd eessi-pensjon
+meta git status
 ```
 
-Nå kan git brukes som normalt for hvert repo.
+Har du allerede klonet meta-repoet med vanlig `git clone`, kjør dette fra rotmappen
+for å hente manglende underrepoer:
 
-Se [meta](https://github.com/mateodelnorte/meta) for flere kommandoer.
+```sh
+make meta-update
+```
 
-Dersom du nå åpner `build.gradle` med `Open` (som Project) i IntelliJ så får du alle komponentene inn i ett IntelliJ-oppsett.m
+Målet `meta-update` i [Makefile](Makefile) kjører `meta git update` og krever at `make`
+er installert. Det kloner repoene i `.meta` som mangler lokalt, men oppdaterer ikke
+repoer du allerede har klonet. Uten `make` kan du kjøre `meta git update` direkte.
+
+Etter at nye repoer er lagt til i `.meta`, kjør `git pull` og deretter `make meta-update`.
+Du kan fortsatt bruke Git som normalt i hvert underrepo.
+
+Se [dokumentasjonen for npm-utgaven av meta](https://github.com/mateodelnorte/meta/blob/v2.2.25/README.md)
+for flere kommandoer.
+
+### Åpne i IntelliJ
+
+Åpne `build.gradle` med `Open` (som prosjekt) i IntelliJ for å samle komponentene
+i ett IntelliJ-oppsett. Se README-en i hvert underrepo for krav til bygging og lokal kjøring.
 
 ## Dokumentasjon
 
