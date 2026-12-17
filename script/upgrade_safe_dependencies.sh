@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -e # fail on error
+set -eo pipefail # fail on error
 
 $(dirname -- "$0")/check_if_we_are_up_to_date.sh || exit 1
 

@@ -30,10 +30,10 @@ upgrade-gradle: ## Upgrade gradle in all projects - usage GRADLEW_VERSION=x.x.x 
 	script/upgrade_gradle.sh
 
 upgrade-dependency: ## Upgrade dep in all projects usage DEPENDENCY=group-colon-name make upgrade-dependency
-	@meta exec "$(root_dir)script/upgrade_dependency.sh | tail -n1" --exclude $(EP_LIBRARIES_SKIP) --parallel
+	@meta exec "bash -o pipefail -c '\"$(root_dir)script/upgrade_dependency.sh\" | tail -n1'" --exclude $(EP_LIBRARIES_SKIP) --parallel
 
 upgrade-safe-dependencies: ## Upgrade "safe" (test) dependencies in all projects (see script/safe_dependency_updates.sh)
-	@meta exec "$(root_dir)script/upgrade_safe_dependencies.sh | grep -A 100 'Commits:'" --exclude $(CURRENT_DIR)
+	@meta exec "bash -o pipefail -c '\"$(root_dir)script/upgrade_safe_dependencies.sh\" | grep -A 100 Commits:'" --exclude $(CURRENT_DIR)
 
 check-if-up-to-date: ## check if all changes are commited and pushed - and that we are on the mainline with all changes pulled
 	@meta exec "$(root_dir)script/check_if_we_are_up_to_date.sh" --exclude "$(CURRENT_DIR)" # --parallel seemed to skip some projects(?!)
@@ -74,8 +74,8 @@ EP_LIBRARIES_SKIP := $(CURRENT_DIR),eessi-pensjon-saksbehandling-ui,ep-meta-anal
 
 upgrade-ep-libraries-part-1: ## First (of eight) steps in upgrading the ep-*-libraries dependencies ...
 	@meta exec "GW_QUIET=false $(root_dir)script/gw.sh dependencyUpdates --refresh-dependencies | tail -n1" --parallel --exclude $(EP_LIBRARIES_SKIP)
-	@meta exec "$(root_dir)script/upgrade_dependency.sh no.nav.eessi.pensjon:ep-logging | tail -n1" --parallel --include-only ep-eux,ep-kodeverk,ep-personoppslag,ep-routing
-	@meta exec "$(root_dir)script/upgrade_dependency.sh no.nav.eessi.pensjon:ep-metrics | tail -n1" --parallel --include-only ep-eux,ep-kodeverk,ep-personoppslag,ep-routing
+	@meta exec "bash -o pipefail -c '\"$(root_dir)script/upgrade_dependency.sh\" no.nav.eessi.pensjon:ep-logging | tail -n1'" --parallel --include-only ep-eux,ep-kodeverk,ep-personoppslag,ep-routing
+	@meta exec "bash -o pipefail -c '\"$(root_dir)script/upgrade_dependency.sh\" no.nav.eessi.pensjon:ep-metrics | tail -n1'" --parallel --include-only ep-eux,ep-kodeverk,ep-personoppslag,ep-routing
 
 upgrade-ep-libraries-part-2: ## ... second ...
 	$(MAKE) prepush-review
@@ -84,7 +84,7 @@ upgrade-ep-libraries-part-3: ## ... third ...
 	@echo "Vent til bibliotek er bygget og oppdatert på github package repo"
 
 _upgrade-ep-lib: # internal helper - usage: LIB=no.nav.eessi.pensjon:ep-xxx make _upgrade-ep-lib
-	@meta exec "$(root_dir)script/upgrade_dependency.sh $(LIB) | tail -n1" --parallel --exclude $(EP_LIBRARIES_SKIP)
+	@meta exec "bash -o pipefail -c '\"$(root_dir)script/upgrade_dependency.sh\" $(LIB) | tail -n1'" --parallel --exclude $(EP_LIBRARIES_SKIP)
 
 upgrade-ep-libraries-part-4: ## ... fourth  ...
 	$(MAKE) pull

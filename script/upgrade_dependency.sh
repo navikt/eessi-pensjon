@@ -12,6 +12,11 @@ then
 fi
 DEPENDENCY_NAME=$(echo $DEPENDENCY | cut -f2 -d':')
 
+if [[ -f build.gradle || -f build.gradle.kts ]] && [[ ! -x ./gradlew ]]; then
+  echo "Cannot upgrade $DEPENDENCY in $(pwd): ./gradlew is missing or not executable." >&2
+  exit 1
+fi
+
 source $(dirname -- "$0")/java_use.sh
 DEFAULT_JAVA=11
 export JAVA_VERSION=$(test -f .java-version && cat .java-version || echo "$DEFAULT_JAVA")
@@ -22,7 +27,7 @@ if test ! -f build.gradle && test ! -f build.gradle.kts; then
 else
   $(dirname -- "$0")/check_if_we_are_up_to_date.sh --allow-local-commits|| exit 1
 
-  ./gradlew useLatestVersions --update-dependency $DEPENDENCY
+  ./gradlew useLatestVersions --update-dependency "$DEPENDENCY" || exit $?
 
   DIFF_STRING=$(git diff -U0 --word-diff | cat | tail -n1)
   DIFF_MINUS=$(echo $DIFF_STRING | sed 's|.*\[-\(.*\)-\].*|\1|' | sed "s|\'|\"|g" )
